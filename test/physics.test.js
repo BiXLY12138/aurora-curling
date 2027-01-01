@@ -1,107 +1,129 @@
-"use strict";
-/* Logic tests for Aurora Curling physics / scoring / AI. Run: node test/physics.test.js */
-const assert = require("node:assert");
-const g = require("../game/game.js");
+'use strict';
+/* Dependency-free tests for the Aurora Curling physics core.
+ * Run: node test/physics.test.js
+ */
+const assert = require('node:assert');
+const {
+  SHEET, PHYSICS,
+  speedForWeight, weightForSpeed,
+  createStone, launch,
+  stepPhysics, distanceToButton, inHouse, scoreEnd, anyMoving,
+} = require('../game/game.js');
 
 let passed = 0;
-function check(name, fn) {
+function test(name, fn) {
   fn();
   passed++;
-  console.log("ok - " + name);
+  console.log('ok -', name);
 }
 
-check("stone slides up-sheet and stops under friction", () => {
-  const s = g.createStone("red");
-  g.launch(s, 0, 62, 0);
-  let t = 0;
-  while (g.stepPhysics([s], 1 / 60, {}).anyMoving && t++ < 60 * 30) {}
-  assert.strictEqual(s.moving, false);
-  assert.ok(s.y < g.SHEET.hackY - 300, "stone travelled, y=" + s.y.toFixed(0));
-  assert.ok(Math.abs(s.x - g.SHEET.centerX) < 1, "straight throw stays centred");
-});
-
-check("more power travels farther; sweeping extends the run", () => {
-  const soft = g.simulateThrow([], "red", 0, 45, 0)[0];
-  const hard = g.simulateThrow([], "red", 0, 80, 0)[0];
-  assert.ok(hard.y < soft.y, "hard throw stops farther up-sheet");
-
-  const swept = g.createStone("red");
-  g.launch(swept, 0, 62, 0);
-  let t = 0;
-  while (g.stepPhysics([swept], 1 / 60, { sweeping: true, sweepTeam: "red" }).anyMoving && t++ < 60 * 30) {}
-  const plain = g.simulateThrow([], "red", 0, 62, 0)[0];
-  assert.ok(swept.y < plain.y - 40, "swept stone runs farther: " + swept.y.toFixed(0) + " vs " + plain.y.toFixed(0));
-});
-
-check("spin curls the stone sideways", () => {
-  const right = g.simulateThrow([], "red", 0, 62, 1)[0];
-  const left = g.simulateThrow([], "red", 0, 62, -1)[0];
-  assert.ok(Math.abs(right.x - left.x) > 25,
-    "opposite spins separate: " + right.x.toFixed(0) + " vs " + left.x.toFixed(0));
-});
-
-check("collision transfers momentum and separates stones", () => {
-  const target = g.createStone("gold", g.SHEET.centerX, g.SHEET.houseY);
-  const shooter = g.createStone("red", g.SHEET.centerX, g.SHEET.houseY + 220);
-  shooter.vy = -420; shooter.moving = true;
-  let collided = false, t = 0;
-  while (t++ < 60 * 20) {
-    const ev = g.stepPhysics([shooter, target], 1 / 60, {});
-    collided = collided || ev.collided;
-    if (!ev.anyMoving) break;
+function simulate(stones, sweeping = false, maxSeconds = 30) {
+  const dt = 1 / 240;
+  for (let t = 0; t < maxSeconds && anyMoving(stones); t += dt) {
+    stepPhysics(stones, dt, sweeping);
   }
-  assert.ok(collided, "collision registered");
-  assert.ok(target.y < g.SHEET.houseY - 20, "target knocked up-sheet, y=" + target.y.toFixed(0));
-  const d = g.dist(shooter.x, shooter.y, target.x, target.y);
-  assert.ok(d >= g.SHEET.stoneRadius * 2 - 0.5, "stones do not overlap, d=" + d.toFixed(1));
+  return stones;
+}
+
+function thrown(aim, weight, curl, team = 0) {
+  const stone = createStone(team, SHEET.centreX, SHEET.hackY);
+  launch(stone, aim, weight, curl);
+  return stone;
+}
+
+test('weight and speed conversions round-trip', () => {
+  for (const w of [30, 55, 80, 100]) {
+    assert.ok(Math.abs(weightForSpeed(speedForWeight(w)) - w) < 1e-9);
+  }
+  assert.ok(speedForWeight(100) > speedForWeight(30));
 });
 
-check("stones leaving the sheet are marked out", () => {
-  const s = g.createStone("red");
-  g.launch(s, 14, 100, 0);
-  let t = 0;
-  while (g.stepPhysics([s], 1 / 60, {}).anyMoving && t++ < 60 * 30) {}
-  assert.ok(s.out || s.y < g.SHEET.houseY, "wild throw ends out or deep");
-  const side = g.createStone("red", g.SHEET.sideMargin + 5, 500);
-  side.vx = -300; side.moving = true;
-  g.stepPhysics([side], 0.2, {});
-  assert.strictEqual(side.out, true);
+test('a straight draw at weight 80 stops in the house', () => {
+  const [stone] = simulate([thrown(0, 80, 0)]);
+  assert.strictEqual(stone.removed, false);
+  assert.ok(inHouse(stone), `expected in house, stopped at y=${stone.y.toFixed(1)}`);
+  assert.ok(Math.abs(stone.x - SHEET.centreX) < 1, 'no curl means no sideways drift');
 });
 
-check("scoring: only shot-stone team counts, per closer stone", () => {
-  const stones = [
-    g.createStone("red", g.SHEET.centerX, g.SHEET.houseY + 10),       // closest
-    g.createStone("red", g.SHEET.centerX + 40, g.SHEET.houseY),       // second
-    g.createStone("gold", g.SHEET.centerX - 70, g.SHEET.houseY),      // rival best
-    g.createStone("red", g.SHEET.centerX, g.SHEET.houseY + 95),       // behind rival best
-    g.createStone("gold", g.SHEET.centerX, 700),                      // not in house
-  ];
-  const score = g.scoreEnd(stones);
-  assert.deepStrictEqual(score, { red: 2, gold: 0, shotTeam: "red" });
-  assert.deepStrictEqual(g.scoreEnd([]), { red: 0, gold: 0, shotTeam: null });
-  const goldShot = g.scoreEnd([
-    g.createStone("gold", g.SHEET.centerX, g.SHEET.houseY),
-    g.createStone("red", g.SHEET.centerX + 60, g.SHEET.houseY),
-  ]);
-  assert.deepStrictEqual(goldShot, { red: 0, gold: 1, shotTeam: "gold" });
+test('friction eventually stops every stone', () => {
+  const [stone] = simulate([thrown(3, 100, 60)]);
+  assert.strictEqual(stone.moving, false);
+  assert.strictEqual(stone.vx, 0);
+  assert.strictEqual(stone.vy, 0);
 });
 
-check("AI finds a legal, sensible shot on an empty sheet", () => {
-  const shot = g.aiChooseShot([], "gold", "champion", () => 0.5);
-  assert.ok(Math.abs(shot.angle) <= 12, "angle in range: " + shot.angle);
-  assert.ok(shot.power >= 25 && shot.power <= 100, "power in range: " + shot.power);
-  const result = g.simulateThrow([], "gold", shot.angle, shot.power, shot.spin);
-  const d = g.dist(result[0].x, result[0].y, g.SHEET.centerX, g.SHEET.houseY);
-  assert.ok(d < g.SHEET.houseRadii[0], "AI draw lands in the house, d=" + d.toFixed(0));
+test('spin curls the stone sideways, sign follows spin', () => {
+  const [right] = simulate([thrown(0, 80, 100)]);
+  const [left] = simulate([thrown(0, 80, -100)]);
+  assert.ok(right.x > SHEET.centreX + 8, `right curl should bend right, x=${right.x.toFixed(1)}`);
+  assert.ok(left.x < SHEET.centreX - 8, `left curl should bend left, x=${left.x.toFixed(1)}`);
 });
 
-check("AI improves a losing position (takeout or draw)", () => {
-  const stones = [g.createStone("red", g.SHEET.centerX, g.SHEET.houseY + 6)];
-  const before = g.evaluatePosition(stones, "gold");
-  const shot = g.aiChooseShot(stones, "gold", "champion", () => 0.5);
-  const after = g.evaluatePosition(
-    g.simulateThrow(stones, "gold", shot.angle, shot.power, shot.spin), "gold");
-  assert.ok(after > before, "position improves: " + before.toFixed(0) + " -> " + after.toFixed(0));
+test('sweeping makes the same throw travel farther', () => {
+  const [plain] = simulate([thrown(0, 72, 0)], false);
+  const [swept] = simulate([thrown(0, 72, 0)], true);
+  assert.ok(swept.y < plain.y - 30, `swept y=${swept.y.toFixed(1)} vs plain y=${plain.y.toFixed(1)}`);
 });
 
-console.log("\nAll " + passed + " Aurora Curling logic tests passed.");
+test('a head-on hit transfers momentum to the target stone', () => {
+  const target = createStone(1, SHEET.centreX, SHEET.houseY);
+  const shooter = thrown(0, 96, 0);
+  simulate([shooter, target]);
+  assert.ok(target.y < SHEET.houseY - 20 || target.removed,
+    `target should be knocked back, y=${target.y.toFixed(1)} removed=${target.removed}`);
+});
+
+test('stones through the house and out the back are removed', () => {
+  const [stone] = simulate([thrown(0, 100, 0)]);
+  assert.strictEqual(stone.removed, true);
+});
+
+test('scoring: only the closest side scores, counting inside opponent best', () => {
+  const mk = (team, dx, dy) => createStone(team, SHEET.centreX + dx, SHEET.houseY + dy);
+  // Red has stones at 10 and 25; gold best is 40, gold also has 70.
+  const stones = [mk(0, 10, 0), mk(0, 0, 25), mk(1, -40, 0), mk(1, 0, -70)];
+  const result = scoreEnd(stones);
+  assert.strictEqual(result.team, 0);
+  assert.strictEqual(result.points, 2);
+});
+
+test('scoring: blank end when nobody is in the house', () => {
+  const stones = [createStone(0, SHEET.centreX, 500), createStone(1, 100, 420)];
+  const result = scoreEnd(stones);
+  assert.strictEqual(result.team, -1);
+  assert.strictEqual(result.points, 0);
+});
+
+test('scoring: removed and out-of-house stones never count', () => {
+  const dead = createStone(1, SHEET.centreX, SHEET.houseY);
+  dead.removed = true;
+  const alive = createStone(0, SHEET.centreX + 50, SHEET.houseY);
+  const result = scoreEnd([dead, alive]);
+  assert.strictEqual(result.team, 0);
+  assert.strictEqual(result.points, 1);
+  assert.ok(distanceToButton(alive) > 0);
+});
+
+test('physics constants are sane', () => {
+  assert.ok(PHYSICS.sweptFriction < PHYSICS.friction);
+  assert.ok(PHYSICS.restitution > 0 && PHYSICS.restitution <= 1);
+  assert.ok(SHEET.houseRadius > SHEET.stoneRadius * 3);
+});
+
+test('a full end of alternating draws stays on the sheet', () => {
+  const stones = [];
+  for (let i = 0; i < 16; i++) {
+    const stone = thrown((i % 5) - 2, 76 + (i % 4) * 2, (i % 3 - 1) * 40, i % 2);
+    stones.push(stone);
+    simulate(stones);
+  }
+  const live = stones.filter((s) => !s.removed);
+  assert.ok(live.length >= 8, `expected most stones in play, got ${live.length}`);
+  for (const s of live) {
+    assert.ok(s.x >= SHEET.wallLeft && s.x <= SHEET.wallRight, 'stone inside side walls');
+  }
+  const result = scoreEnd(stones);
+  assert.ok(result.points >= 0 && result.points <= 8);
+});
+
+console.log(`\n${passed} tests passed`);

@@ -3,93 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aurora Curling — a complete offline curling game</title>
-<meta name="description" content="Aurora Curling: aim, spin, sweep and out-score the AI across multiple ends. Fully offline, no external assets.">
+<title>Aurora Curling — read the ice, call the curl</title>
+<meta name="description" content="A complete offline curling game: aim, weight, curl, sweeping, real scoring, AI rivals and two-player matches. No downloads, no external assets.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="layout">
-  <section class="stage" aria-label="Curling sheet">
-    <canvas id="sheet" width="520" height="960" aria-label="Top-down curling sheet. Drag to aim, then throw."></canvas>
-    <div id="banner" class="banner" role="status" aria-live="polite"></div>
+  <section class="rink-wrap" aria-label="Curling sheet">
+    <canvas id="rink" width="520" height="760"></canvas>
+    <div id="banner" class="banner" hidden></div>
   </section>
 
   <aside class="panel">
-    <header>
-      <p class="eyebrow">OFFLINE · ORIGINAL · NO DOWNLOADS</p>
-      <h1>Aurora Curling</h1>
-      <p class="sub">Read the ice, call the curl, sweep it home.</p>
-    </header>
+    <p class="kicker">OFFLINE · ORIGINAL · NO DOWNLOADS</p>
+    <h1>Aurora Curling</h1>
+    <p class="tagline">Read the ice, call the curl, sweep it home.</p>
 
-    <section class="scoreboard" aria-label="Scoreboard">
-      <div class="team red">
-        <span class="dot"></span>
-        <div><strong id="redName">You</strong><small id="redStones">8 stones</small></div>
-        <b id="redScore">0</b>
+    <div class="scoreboard" role="status" aria-live="polite">
+      <div class="team team-a">
+        <span class="dot dot-a"></span>
+        <div>
+          <strong id="name-a">You</strong>
+          <small id="stones-a">8 stones left</small>
+        </div>
+        <span class="score" id="score-a">0</span>
       </div>
-      <div class="versus">
-        <span id="endLabel">End 1 / 4</span>
-        <small id="turnLabel">Your throw</small>
+      <div class="end-box">
+        <strong id="end-label">End 1 / 4</strong>
+        <small id="turn-label">Your throw</small>
       </div>
-      <div class="team gold">
-        <span class="dot"></span>
-        <div><strong id="goldName">Aurora AI</strong><small id="goldStones">8 stones</small></div>
-        <b id="goldScore">0</b>
+      <div class="team team-b">
+        <span class="dot dot-b"></span>
+        <div>
+          <strong id="name-b">Aurora AI</strong>
+          <small id="stones-b">8 stones left</small>
+        </div>
+        <span class="score" id="score-b">0</span>
       </div>
-    </section>
+    </div>
 
-    <section class="controls" aria-label="Throw controls">
-      <label>
-        <span>Aim <output id="aimOut">0.0°</output></span>
-        <input id="aim" type="range" min="-14" max="14" step="0.1" value="0">
+    <div class="controls">
+      <label class="slider-row">
+        <span>Aim</span>
+        <output id="aim-out">0.0°</output>
+        <input id="aim" type="range" min="-8" max="8" step="0.1" value="0">
       </label>
-      <label>
-        <span>Weight (power) <output id="powerOut">56%</output></span>
-        <input id="power" type="range" min="25" max="100" step="1" value="56">
-        <span class="meter"><i id="powerMeter"></i></span>
+      <label class="slider-row">
+        <span>Weight (power)</span>
+        <output id="weight-out">72%</output>
+        <input id="weight" type="range" min="30" max="100" step="1" value="72">
       </label>
-      <label>
-        <span>Curl (spin) <output id="spinOut">0</output></span>
-        <input id="spin" type="range" min="-100" max="100" step="5" value="0">
+      <div class="weight-meter" aria-hidden="true"><div id="weight-fill"></div></div>
+      <label class="slider-row">
+        <span>Curl (spin)</span>
+        <output id="curl-out">straight</output>
+        <input id="curl" type="range" min="-100" max="100" step="5" value="0">
       </label>
 
-      <div class="buttons">
-        <button id="throwBtn" class="primary" type="button">Throw stone</button>
-        <button id="sweepBtn" type="button" disabled>Hold to sweep</button>
+      <div class="action-row">
+        <button id="throw" class="primary" type="button">Throw stone</button>
+        <button id="sweep" type="button" disabled>Hold to sweep</button>
       </div>
-      <p class="hint">Drag on the ice to aim. Arrow keys adjust aim &amp; weight, Space throws, hold S to sweep while a stone slides.</p>
-    </section>
+      <p class="hint">Drag on the ice to aim. Arrow keys adjust aim &amp; weight, Space throws, hold <kbd>S</kbd> to sweep while a stone slides.</p>
+      <p class="last-shot" id="last-shot">No stones thrown yet this end.</p>
+    </div>
 
-    <section class="options" aria-label="Match options">
-      <label>Mode
+    <div class="options">
+      <label>
+        Mode
         <select id="mode">
           <option value="ai" selected>You vs Aurora AI</option>
           <option value="2p">Two players, same screen</option>
         </select>
       </label>
-      <label>AI level
-        <select id="difficulty">
-          <option value="club">Club</option>
-          <option value="pro" selected>Pro</option>
-          <option value="champion">Champion</option>
+      <label>
+        AI level
+        <select id="level">
+          <option value="rookie">Rookie</option>
+          <option value="club" selected>Club</option>
+          <option value="pro">Pro</option>
         </select>
       </label>
-      <label>Ends
+      <label>
+        Ends
         <select id="ends">
           <option value="2">2 ends</option>
           <option value="4" selected>4 ends</option>
-          <option value="6">6 ends</option>
+          <option value="8">8 ends</option>
         </select>
       </label>
-      <button id="restartBtn" type="button">Restart match</button>
-      <button id="soundBtn" type="button" aria-pressed="true">Sound: on</button>
-    </section>
+      <button id="restart" type="button">Restart match</button>
+      <button id="sound" type="button" aria-pressed="true">Sound: on</button>
+    </div>
 
-    <section class="rules">
-      <h2>How scoring works</h2>
-      <p>Each side throws 8 stones per end, alternating. Only the side with the stone closest to the button scores — one point for every one of its stones that sits closer than the opponent's best, inside the house. Knock rivals out, guard your counters, and mind the back line: stones that leave the sheet are gone.</p>
-      <p id="message" class="message" role="status" aria-live="polite">Red throws first. The dotted line previews your line; weight decides where it stops.</p>
-    </section>
+    <details class="rules" open>
+      <summary>How scoring works</summary>
+      <p>Each side throws 8 stones per end, alternating. Only the side with the stone closest to the button scores — one point for every one of its stones that sits closer than the opponent's best, inside the house. Knock rivals out, guard your counters, and mind the back line: stones that slide through the house and out the back are removed, as are stones that stop short of the hog line.</p>
+      <p>Sweeping warms the ice in front of a moving stone, so it travels farther and curls less. Spin makes the stone curve as it slows — plan the bend, not just the line.</p>
+    </details>
   </aside>
 </main>
 <script src="game.js"></script>

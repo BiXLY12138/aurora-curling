@@ -1,76 +1,63 @@
 # Aurora Curling
 
-A complete, original curling game that runs fully offline in the browser.
-No downloads, no CDN, no backend, no external images or fonts — open
-`index.html` and play.
-
-![Aiming the first stone](screenshots/screenshot-1-aiming.png)
-
-## How to play
-
-You (Red) face the Aurora AI (Gold), or switch to two-player same-screen.
-Each side throws **8 stones per end**, alternating, over 2, 4 or 6 ends.
-
-1. **Aim** — drag on the ice, use the Aim slider, or ←/→ arrow keys.
-   The dotted line previews the stone's true simulated path, including curl.
-2. **Weight** — the power slider (or ↑/↓). Around 56% draws to the house;
-   85%+ is takeout weight that can run out the back.
-3. **Curl** — spin bends the stone sideways, most strongly as it slows.
-4. **Throw** — button or Space.
-5. **Sweep** — hold the sweep button (or the S key) while your stone
-   slides: warmed ice means less friction, so the stone runs farther
-   and straighter. Timing a sweep is how you rescue a light throw.
-
-### Scoring (real curling rules)
-
-Only the side with the stone **closest to the button** scores — one point
-for every one of its stones that sits closer than the opponent's best,
-inside the house. Stones that cross the side lines or the back line are
-removed. The side that did not score keeps the hammer (throws last) in
-the next end. Highest total after the final end wins; draws are possible.
-
-![Mid-end battle](screenshots/screenshot-2-mid-end.png)
-![Scoring an end](screenshots/screenshot-3-scoring.png)
-
-## The AI
-
-Aurora AI does not use scripted shots. For every throw it **searches**:
-it simulates a grid of angle × weight × spin candidates through the same
-physics engine the player uses, scores each resulting position (shot
-stone, counting stones, guards), and plays the best. Difficulty
-(Club / Pro / Champion) adds human-like execution error after the search,
-so Champion is close to optimal and Club occasionally misses.
-
-## Technical notes
-
-- `index.html` + `style.css` + `game.js` — zero dependencies, works from
-  `file://` with no network. `main.ts` exposes the same engine with types.
-- Physics: fixed-substep integration (240 Hz), ice friction, spin-induced
-  lateral curl that grows as speed drops, elastic equal-mass stone
-  collisions with positional separation, out-of-play removal.
-- The aim preview and the AI share the exact `simulateThrow` code path
-  with live play, so what you preview is what the ice does.
-- All artwork is procedural (Canvas gradients, pebble texture, aurora
-  sheen, drawn stones); sound is synthesized with WebAudio. Nothing is
-  loaded from anywhere.
-- Pure helpers (`stepPhysics`, `scoreEnd`, `aiChooseShot`, …) are
-  exported for Node, with logic tests in `test/physics.test.js`:
+A complete curling game that runs entirely offline in the browser — no
+downloads, no external assets, no build step. Open `game/index.html` and play,
+or serve the folder:
 
 ```sh
-node --check game.js
-node test/physics.test.js
+node main.ts serve        # http://localhost:8321/
+node main.ts dossier      # pack game/ + screenshots/ into dossier.json
+node test/physics.test.js # physics and scoring tests
 ```
 
-## Files
+## The game
 
-| File | Purpose |
+You (red) face the Aurora AI (gold) over 2, 4 or 8 ends, eight stones per
+side per end, alternating throws. A same-screen two-player mode is included.
+
+- **Aim, weight, curl** — three sliders, drag-on-ice aiming, and a dotted
+  preview of the stone's predicted path, collisions included.
+- **Real physics** — ice friction, spin that bends the stone harder as it
+  slows, elastic stone-on-stone collisions, wall bounces, hog-line and
+  back-line removals. Simulated at 240 Hz with substeps.
+- **Sweeping** — hold the sweep button (or `S`) while a stone slides to make
+  it run farther and curl less, just like warming the pebble.
+- **Real scoring** — only the side holding the closest stone to the button
+  scores, one point per stone inside the opponent's best. Blank ends, hammer
+  passing to the side that did not score, match result at the end.
+- **Three AI levels** — Rookie, Club and Pro differ in aim/weight error. The
+  AI draws to the button, guards its counters, and plays takeouts when you
+  are counting.
+- **Original art** — the sheet, house, stones and aurora backdrop are drawn
+  in code on a canvas; sounds are tiny WebAudio blips. Zero external files.
+
+## Controls
+
+| Input | Action |
 | --- | --- |
-| `index.html` | Page, controls, scoreboard |
-| `style.css` | Layout and panel styling |
-| `game.js` | Physics, scoring, AI search, Canvas rendering, input |
-| `main.ts` | Typed entry point re-exporting the engine |
-| `test/physics.test.js` | Node logic tests (friction, curl, collisions, scoring, AI) |
-| `screenshots/` | Gameplay screenshots |
+| Drag on ice | Set aim and weight |
+| ← / → | Fine aim |
+| ↑ / ↓ | Fine weight |
+| Space | Throw |
+| Hold `S` or sweep button | Sweep the sliding stone |
+
+## Layout
+
+- `game/index.html`, `game/style.css`, `game/game.js` — the whole game;
+  `game.js` also exports its physics core for Node.
+- `main.ts` — entry point: builds the entry dossier via the vendored
+  `vendor/makefun-game.ts`, or serves `game/` for a playtest.
+- `test/physics.test.js` — dependency-free tests for friction, curl,
+  collisions, sweeping and scoring.
+- `screenshots/` — real captures of the running game.
+
+## Strategy notes
+
+- A draw weight of about 80% stops near the button on clean ice; add curl
+  and aim off-line to bend around a guard.
+- With hammer, blanking an end keeps last stone — sometimes worth more than
+  a single point.
+- Sweep early to hold the line, late to stretch the stone the last metre.
 
 ## License
 
