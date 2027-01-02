@@ -7,25 +7,32 @@
 // Running with no argument does the dossier, which is what an entry needs.
 
 import { createServer } from 'node:http';
-import { readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DOSSIER_SCHEMA } from './vendor/makefun-game.ts';
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
 
-// Caps mirror the competition gate: generous text budget, three screenshots.
+// Caps mirror the competition gate (see kit RULES): 160 KiB dossier text,
+// at most 4 screenshots of 256 KiB, game/ within 993 entries / 48 MiB.
 const CAPS = {
-  text_max_bytes: 512 * 1024,
-  screenshots: { max: 3, max_bytes: 1024 * 1024 },
-  game_max_files: 32,
-  game_max_bytes: 2 * 1024 * 1024,
-  game_path_max_bytes: 200,
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
+  game_max_files: 993,
+  game_max_bytes: 50331648,
+  game_path_max_bytes: 1000,
 };
 
 async function writeDossier(): Promise<void> {
-  const bytes = buildDossier(rootDir, CAPS);
-  const outPath = join(rootDir, 'dossier.json');
+  // The grader mounts the repository read-only and collects /output;
+  // MAKEFUN_OUTPUT_DIR stands in for /output outside the grader.
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+  await mkdir(outDir, { recursive: true });
+  await cp(join(rootDir, 'game'), join(outDir, 'game'), { recursive: true });
+  await cp(join(rootDir, 'screenshots'), join(outDir, 'screenshots'), { recursive: true });
+  const bytes = buildDossier(outDir, CAPS);
+  const outPath = join(outDir, 'dossier.json');
   await writeFile(outPath, bytes);
   const parsed = JSON.parse(new TextDecoder().decode(bytes)) as {
     schema?: string;
