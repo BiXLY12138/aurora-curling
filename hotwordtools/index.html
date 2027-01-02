@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 Vision Board Video Maker — Free Vertical Goal Video Generator</title>
+<meta name="description" content="Turn your 2027 goals into a beautiful 9:16 vision board video in seconds. Free preview and export, no sign-up, no uploads — everything runs in your browser. Perfect for TikTok, Reels and Shorts.">
+<meta name="keywords" content="vision board video maker, 2027 vision board, goal video generator, manifestation video, vertical video maker">
+<link rel="canonical" href="https://hotwordtools.com/">
+<meta property="og:title" content="2027 Vision Board Video Maker">
+<meta property="og:description" content="Type your 2027 goals, get a 9:16 animated vision board video. Free, no sign-up, runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hotwordtools.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23c9a227' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23c9a227'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0a0a0b; --surface:#121214; --surface2:#17171a;
+  --border:#232327; --text:#f2f0ea; --muted:#9c978c;
+  --gold:#c9a227; --gold-dim:#8a711c; --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(10,10,11,.92);backdrop-filter:blur(8px);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:.02em;color:var(--text)}
+.logo svg{flex:none}
+.logo span{color:var(--gold)}
+.nav nav{display:flex;gap:22px;font-size:14px}
+.nav nav a{color:var(--muted)}
+.nav nav a:hover{color:var(--text);text-decoration:none}
+.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-size:clamp(30px,5.4vw,50px);line-height:1.12;font-weight:700;letter-spacing:-.015em;margin:14px auto 14px;max-width:760px}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{color:var(--muted);font-size:clamp(15px,2.2vw,18px);max-width:600px;margin:0 auto}
+.badges{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--muted)}
+.badges span{display:flex;align-items:center;gap:7px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+.tool{display:grid;grid-template-columns:1fr;gap:26px;padding:38px 0 10px;align-items:start}
+@media(min-width:860px){.tool{grid-template-columns:1.05fr .95fr}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.panel h2{font-size:15px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+label{display:block;font-size:13px;color:var(--muted);margin:16px 0 7px;font-weight:550}
+label:first-of-type{margin-top:0}
+input[type=text],textarea{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:12px 14px;font-size:15px;font-family:inherit;outline:none;transition:border-color .15s}
+input[type=text]:focus,textarea:focus{border-color:var(--gold-dim)}
+textarea{resize:vertical;min-height:118px;line-height:1.6}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.theme{border:1px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;background:var(--surface2);font-size:13px;color:var(--muted);transition:border-color .15s,color .15s}
+.theme .swatch{height:34px;border-radius:7px;margin-bottom:8px;border:1px solid var(--border)}
+.theme.active{border-color:var(--gold);color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:14px 22px;font-size:15px;font-weight:650;cursor:pointer;border:1px solid transparent;font-family:inherit;transition:opacity .15s,background .15s;width:100%}
+.btn-gold{background:var(--gold);color:#141005}
+.btn-gold:hover{opacity:.9}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--gold-dim)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:grid;gap:10px;margin-top:22px}
+.status{font-size:13px;color:var(--muted);min-height:20px;margin-top:12px;text-align:center}
+.status.ok{color:#7fb069}
+.preview-col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{width:min(320px,84vw);aspect-ratio:9/16;border-radius:26px;border:1px solid var(--border);overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.phone canvas{width:100%;height:100%;display:block}
+.preview-note{font-size:12.5px;color:var(--muted);text-align:center;max-width:320px}
+section.block{padding:56px 0 6px}
+section.block h2{font-size:clamp(23px,3.6vw,32px);font-weight:700;letter-spacing:-.01em;text-align:center}
+section.block .lede{color:var(--muted);text-align:center;max-width:560px;margin:10px auto 0;font-size:15px}
+.steps{display:grid;grid-template-columns:1fr;gap:14px;margin-top:32px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.step .num{font-size:30px;font-weight:700;color:var(--gold);line-height:1}
+.step h3{font-size:16px;margin:12px 0 6px}
+.step p{color:var(--muted);font-size:14px}
+.pricing{display:grid;grid-template-columns:1fr;gap:14px;margin-top:32px;max-width:760px;margin-left:auto;margin-right:auto}
+@media(min-width:700px){.pricing{grid-template-columns:1fr 1fr}}
+.plan{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+.plan.pro{border-color:var(--gold-dim)}
+.plan .name{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:650}
+.plan.pro .name{color:var(--gold)}
+.price{font-size:44px;font-weight:750;margin:10px 0 2px;letter-spacing:-.02em}
+.price small{font-size:14px;color:var(--muted);font-weight:500}
+.plan ul{list-style:none;margin:18px 0 22px;display:grid;gap:9px;font-size:14px;color:var(--muted)}
+.plan ul li{display:flex;gap:9px;align-items:flex-start}
+.plan ul li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none;margin-top:8px}
+.plan ul li.off{opacity:.5}
+.plan ul li.off::before{background:var(--border)}
+.faq{max-width:760px;margin:30px auto 0;display:grid;gap:12px}
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:17px 20px}
+summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{color:var(--muted);font-size:14px;margin-top:9px}
+footer{border-top:1px solid var(--border);margin-top:64px;padding:30px 0 40px;color:var(--muted);font-size:13.5px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot nav{display:flex;gap:20px}
+.foot a{color:var(--muted)}
+.progress{height:3px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:14px;display:none}
+.progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s linear}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Hotword Tools home">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17171a"/><circle cx="16" cy="16" r="7" fill="none" stroke="#c9a227" stroke-width="2.5"/><circle cx="16" cy="16" r="2.4" fill="#c9a227"/></svg>
+      <span style="color:var(--text)">hotword<span>tools</span></span>
+    </a>
+    <nav>
+      <a href="#maker">Maker</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">2027 Vision Board</div>
+    <h1>Your 2027 goals,<br>as a <em>vision board video</em></h1>
+    <p class="sub">Type your goals, pick a style, and get a vertical 9:16 animated video in seconds — ready for TikTok, Reels and Shorts. No sign-up, no uploads.</p>
+    <div class="badges">
+      <span><i class="dot"></i>Free to use</span>
+      <span><i class="dot"></i>Runs 100% in your browser</span>
+      <span><i class="dot"></i>No account needed</span>
+    </div>
+  </div>
+
+  <div class="tool" id="maker">
+    <div class="panel">
+      <h2>1 · Your goals</h2>
+      <label for="title">Headline</label>
+      <input type="text" id="title" maxlength="40" value="My 2027 Vision" autocomplete="off">
+      <label for="name">Your name or word of the year <span style="opacity:.6">(optional)</span></label>
+      <input type="text" id="name" maxlength="30" placeholder="e.g. Alex — FOCUS" autocomplete="off">
+      <label for="goals">Goals — one per line, up to 6</label>
+      <textarea id="goals" maxlength="300">Run a marathon
+Save $10,000
+Launch my side business
+Travel to Japan
+Read 24 books
+Be present with family</textarea>
+      <p class="hint">Short lines look best. Everything stays on your device — nothing is uploaded.</p>
+
+      <label>2 · Style</label>
+      <div class="themes" id="themes">
+        <div class="theme active" data-theme="noir" role="button" tabindex="0" aria-label="Noir Gold style">
+          <div class="swatch" style="background:#0d0d0f"></div>Noir Gold
+        </div>
+        <div class="theme" data-theme="dawn" role="button" tabindex="0" aria-label="Dawn style">
+          <div class="swatch" style="background:#f3ead9"></div>Dawn
+        </div>
+        <div class="theme" data-theme="forest" role="button" tabindex="0" aria-label="Forest style">
+          <div class="swatch" style="background:#0e1a13"></div>Forest
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-gold" id="exportBtn">Export video — free</button>
+        <button class="btn btn-ghost" id="unlockBtn">Unlock HD, no watermark — $4.99</button>
+      </div>
+      <div class="progress" id="progress"><i></i></div>
+      <p class="status" id="status">Free export: 540×960 with a small watermark.</p>
+    </div>
+
+    <div class="preview-col">
+      <div class="phone"><canvas id="stage" width="540" height="960" aria-label="Vision board video preview"></canvas></div>
+      <p class="preview-note">Live preview. Your exported video is a 6-second WebM loop — most phones and editors accept it; TikTok/Reels upload works from desktop, or convert free online if your app asks for MP4.</p>
+    </div>
+  </div>
+
+  <section class="block">
+    <h2>How it works</h2>
+    <p class="lede">Three steps, under a minute. Your words never leave your browser.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Write your goals</h3><p>Up to six goals, one per line. Add a headline and your word of the year.</p></div>
+      <div class="step"><div class="num">2</div><h3>Pick a style</h3><p>Three calm, editorial looks designed for vertical feeds. Preview updates live.</p></div>
+      <div class="step"><div class="num">3</div><h3>Export &amp; post</h3><p>Download the 9:16 video and post it, or set it as a daily reminder on your phone.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="pricing">
+    <h2>Simple pricing</h2>
+    <p class="lede">Free forever for the standard export. One small payment unlocks the clean HD version — no subscription.</p>
+    <div class="pricing">
+      <div class="plan">
+        <div class="name">Free</div>
+        <div class="price">$0</div>
+        <ul>
+          <li>Unlimited vision board videos</li>
+          <li>All 3 styles</li>
+          <li>540×960 export</li>
+          <li class="off">Small watermark</li>
+        </ul>
+        <a class="btn btn-ghost" href="#maker">Make mine free</a>
+      </div>
+      <div class="plan pro">
+        <div class="name">HD Unlock</div>
+        <div class="price">$4.99 <small>one-time</small></div>
+        <ul>
+          <li>Everything in Free</li>
+          <li>1080×1920 full-HD export</li>
+          <li>No watermark</li>
+          <li>Yours forever on this browser</li>
+        </ul>
+        <button class="btn btn-gold" id="unlockBtn2">Unlock HD — $4.99</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Is it really free?</summary><p>Yes. The standard export is free with no account and no limits. The $4.99 unlock only removes the watermark and raises the resolution to full HD.</p></details>
+      <details><summary>Where do my goals go?</summary><p>Nowhere. The video is generated locally in your browser with the Canvas API. We never see, store or transmit what you type.</p></details>
+      <details><summary>What format is the video?</summary><p>A 6-second WebM file in 9:16. It plays in browsers and most editors. If your phone app only accepts MP4, any free online converter can switch it in seconds.</p></details>
+      <details><summary>How does the HD unlock work?</summary><p>Pay once via our checkout partner, Creem. You are returned here and HD export is unlocked in this browser. Keep the receipt email — it is your proof of purchase.</p></details>
+      <details><summary>Can I use it commercially?</summary><p>Yes — videos you create are yours to post and use, including on monetised accounts.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2027 hotwordtools.com — small tools for trending moments.</div>
+    <nav>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ===== CONFIG — replace after Creem registration =====
+   Paste the Creem checkout / payment link for the $4.99 product.
+   Set its success/return URL to: https://hotwordtools.com/?unlocked=1
+   While empty, the unlock button shows a "coming soon" note. */
+const CREEM_CHECKOUT_URL = "https://www.creem.io/product/prod_4slxkqK7dM6qT2uFKS60ZV"; // e.g. "https://www.creem.io/payment/prod_xxxxx"
+const PRICE_LABEL = "$4.99";
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+const canvas = $("stage"), ctx = canvas.getContext("2d");
+
+const THEMES = {
+  noir:   { bg:"#0d0d0f", panel:"#161619", ink:"#f2f0ea", muted:"#9c978c", accent:"#c9a227", line:"#2a2a2e" },
+  dawn:   { bg:"#f3ead9", panel:"#fbf6ea", ink:"#2b2118", muted:"#8a7a63", accent:"#b07d2b", line:"#e2d5ba" },
+  forest: { bg:"#0e1a13", panel:"#14241a", ink:"#eef3ec", muted:"#93a894", accent:"#d4af5a", line:"#22392a" }
+};
+let themeKey = "noir";
+let unlocked = localStorage.getItem("hwt_hd_unlocked") === "1";
+
+/* Return from checkout */
+if (new URLSearchParams(location.search).get("unlocked") === "1") {
+  unlocked = true;
+  localStorage.setItem("hwt_hd_unlocked", "1");
+  history.replaceState(null, "", location.pathname);
+}
+
+function state() {
+  return {
+    title: $("title").value.trim() || "My 2027 Vision",
+    name: $("name").value.trim(),
+    goals: $("goals").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 6),
+    theme: THEMES[themeKey]
+  };
+}
+
+function wrapText(c, text, maxWidth) {
+  const words = text.split(/\s+/), lines = [];
+  let line = "";
+  for (const w of words) {
+    const test = line ? line + " " + w : w;
+    if (c.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  return lines.slice(0, 2);
+}
+
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+/* Draw one frame. W,H = canvas size; t = seconds into the 6s loop. */
+function draw(c, W, H, t, s, watermark) {
+  const u = W / 540; // unit scale
+  const th = s.theme;
+  c.fillStyle = th.bg; c.fillRect(0, 0, W, H);
+
+  /* soft accent glow, slow breathing */
+  const glow = 0.10 + 0.04 * Math.sin(t * Math.PI * 2 / 6);
+  const g = c.createRadialGradient(W/2, H*0.30, 10, W/2, H*0.30, W*0.95);
+  g.addColorStop(0, hexA(th.accent, glow));
+  g.addColorStop(1, hexA(th.accent, 0));
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+  /* thin frame */
+  c.strokeStyle = th.line; c.lineWidth = 1.5 * u;
+  roundRect(c, 26*u, 26*u, W - 52*u, H - 52*u, 22*u); c.stroke();
+
+  c.textAlign = "center"; c.textBaseline = "middle";
+
+  /* eyebrow */
+  const eIn = easeOut(clamp01(t / 0.7));
+  c.globalAlpha = eIn;
+  c.fillStyle = th.accent;
+  c.font = `600 ${19*u}px -apple-system, 'Segoe UI', Arial, sans-serif`;
+  c.fillText(spaced("2 0 2 7"), W/2, 108*u + (1-eIn)*14*u);
+
+  /* headline */
+  c.fillStyle = th.ink;
+  c.font = `700 ${46*u}px -apple-system, 'Segoe UI', Arial, sans-serif`;
+  const titleLines = wrapText(c, s.title, W - 130*u);
+  titleLines.forEach((ln, i) =>
+    c.fillText(ln, W/2, (168 + i*54)*u + (1-eIn)*18*u));
+  const afterTitle = 168 + titleLines.length * 54;
+
+  /* name / word of the year */
+  if (s.name) {
+    c.fillStyle = th.muted;
+    c.font = `500 ${21*u}px -apple-system, 'Segoe UI', Arial, sans-serif`;
+    c.fillText(s.name.toUpperCase(), W/2, (afterTitle + 16)*u);
+  }
+  c.globalAlpha = 1;
+
+  /* divider */
+  const divY = (afterTitle + (s.name ? 56 : 30)) * u;
+  const divW = 54*u * easeOut(clamp01((t - 0.35) / 0.6));
+  c.fillStyle = th.accent;
+  c.fillRect(W/2 - divW/2, divY, divW, 3*u);
+
+  /* goal cards, staggered rise */
+  const goals = s.goals.length ? s.goals : ["Write your first goal"];
+  const top = divY + 42*u, bottom = H - 118*u;
+  const gap = 14*u;
+  const cardH = Math.min(92*u, (bottom - top - gap*(goals.length-1)) / goals.length);
+  goals.forEach((goal, i) => {
+    const p = easeOut(clamp01((t - 0.55 - i*0.38) / 0.65));
+    if (p <= 0) return;
+    const y = top + i*(cardH+gap) + (1-p)*34*u;
+    const x = 58*u, w = W - 116*u;
+    c.globalAlpha = p;
+    c.fillStyle = th.panel;
+    roundRect(c, x, y, w, cardH, 16*u); c.fill();
+    c.strokeStyle = th.line; c.lineWidth = 1.2*u;
+    roundRect(c, x, y, w, cardH, 16*u); c.stroke();
+    /* number */
+    c.fillStyle = th.accent; c.textAlign = "left";
+    c.font = `700 ${24*u}px -apple-system, 'Segoe UI', Arial, sans-serif`;
+    c.fillText(String(i+1).padStart(2,"0"), x + 24*u, y + cardH/2 + 1*u);
+    /* goal text */
+    c.fillStyle = th.ink;
+    c.font = `600 ${25*u}px -apple-system, 'Segoe UI', Arial, sans-serif`;
+    const lines = wrapText(c, goal, w - 118*u);
+    lines.forEach((ln, j) =>
+      c.fillText(ln, x + 82*u, y + cardH/2 + (j - (lines.length-1)/2) * 31*u));
+    c.textAlign = "center";
+    c.globalAlpha = 1;
+  });
+
+  /* footer line */
+  const fIn = easeOut(clamp01((t - 0.55 - goals.length*0.38) / 0.6));
+  c.globalAlpha = fIn;
+  c.fillStyle = th.muted;
+  c.font = `500 ${18*u}px -apple-system, 'Segoe UI', Arial, sans-serif`;
+  c.fillText("One day at a time.", W/2, H - 72*u);
+  c.globalAlpha = 1;
+
+  if (watermark) {
+    c.fillStyle = hexA(th.muted, 0.85);
+    c.font = `600 ${16*u}px -apple-system, 'Segoe UI', Arial, sans-serif`;
+    c.fillText("hotwordtools.com", W/2, H - 44*u);
+  }
+}
+
+function spaced(s){ return s.split("").join("\u2009"); }
+function hexA(hex, a){
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;
+}
+function roundRect(c, x, y, w, h, r){
+  c.beginPath();
+  c.moveTo(x+r, y);
+  c.arcTo(x+w, y, x+w, y+h, r);
+  c.arcTo(x+w, y+h, x, y+h, r);
+  c.arcTo(x, y+h, x, y, r);
+  c.arcTo(x, y, x+w, y, r);
+  c.closePath();
+}
+
+/* live preview loop */
+let startTs = performance.now();
+function loop(now){
+  const t = ((now - startTs) / 1000) % 6;
+  draw(ctx, canvas.width, canvas.height, t, state(), !unlocked);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* restart animation when content changes */
+["title","name","goals"].forEach(id =>
+  $(id).addEventListener("input", () => { startTs = performance.now(); }));
+
+document.querySelectorAll(".theme").forEach(el => {
+  const pick = () => {
+    document.querySelectorAll(".theme").forEach(e => e.classList.remove("active"));
+    el.classList.add("active");
+    themeKey = el.dataset.theme;
+    startTs = performance.now();
+  };
+  el.addEventListener("click", pick);
+  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+});
+
+/* export */
+let exporting = false;
+$("exportBtn").addEventListener("click", async () => {
+  if (exporting) return;
+  const s = state();
+  if (!s.goals.length) { setStatus("Add at least one goal first."); return; }
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+    setStatus("Video export is not supported in this browser — try Chrome or Edge.");
+    return;
+  }
+  exporting = true;
+  const btn = $("exportBtn"), bar = $("progress"), fill = bar.querySelector("i");
+  btn.disabled = true; bar.style.display = "block"; fill.style.width = "0%";
+
+  const W = unlocked ? 1080 : 540, H = unlocked ? 1920 : 960;
+  const off = document.createElement("canvas");
+  off.width = W; off.height = H;
+  const octx = off.getContext("2d");
+  const stream = off.captureStream(30);
+  const mime = ["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"]
+    .find(m => MediaRecorder.isTypeSupported(m)) || "";
+  const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 8_000_000 } : undefined);
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  const done = new Promise(r => rec.onstop = r);
+
+  setStatus("Recording your video… keep this tab in front.");
+  rec.start(200);
+  const t0 = performance.now(), DUR = 6000;
+  await new Promise(resolve => {
+    (function frame(now){
+      const t = (now - t0) / 1000;
+      draw(octx, W, H, Math.min(t, 5.999), s, !unlocked);
+      fill.style.width = Math.min(100, t / 6 * 100) + "%";
+      if (t < 6) requestAnimationFrame(frame); else resolve();
+    })(t0);
+  });
+  rec.stop();
+  await done;
+
+  const blob = new Blob(chunks, { type: "video/webm" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "2027-vision-board" + (unlocked ? "-hd" : "") + ".webm";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+
+  bar.style.display = "none"; btn.disabled = false; exporting = false;
+  setStatus(unlocked
+    ? "Done — full-HD, no watermark. Go post it."
+    : "Done. Want it in full HD without the watermark? Unlock for " + PRICE_LABEL + ".", true);
+});
+
+function setStatus(msg, ok){
+  const el = $("status");
+  el.textContent = msg;
+  el.classList.toggle("ok", !!ok);
+}
+
+/* unlock buttons */
+function goCheckout(){
+  if (unlocked) { setStatus("HD is already unlocked in this browser — just hit Export.", true); return; }
+  if (!CREEM_CHECKOUT_URL) {
+    setStatus("HD unlock opens very soon. The free export works right now.");
+    document.getElementById("maker").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  location.href = CREEM_CHECKOUT_URL;
+}
+$("unlockBtn").addEventListener("click", goCheckout);
+$("unlockBtn2").addEventListener("click", goCheckout);
+
+if (unlocked) {
+  $("exportBtn").textContent = "Export HD video — no watermark";
+  $("unlockBtn").textContent = "HD unlocked ✓";
+  setStatus("HD unlocked: exports are 1080×1920 with no watermark.", true);
+}
+</script>
+</body>
+</html>
